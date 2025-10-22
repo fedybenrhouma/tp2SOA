@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="card shadow mb-4">                   
+    <div class="card-body"> 
+     <table class="table table-striped">
+        <tr> <th>Id</th><th>Nom</th> <th>Salaire</th> <th>Date Embauche</th> <th>Département</th></tr>          
+         @for (employe of employes; track employe.idEmploye)
+         {
+          <tbody>
+            <tr>
+               <td>{{employe.idEmploye}}</td>
+               <td>{{employe.nomEmploye}}</td>
+               <td>{{employe.salaire}}</td>
+               <td>{{employe.dateEmbauche | date:'dd/MM/yyyy'}}</td>
+
+               @if(employe.departement){ 
+                <td>{{employe.departement.nomDepartement}}</td>  }
+               @else {
+                <td>PAS DE DEPARTEMENT</td>
+                }
+               
+               <td><a class="btn btn-danger" (click)="supprimerEmploye(employe)">Supprimer</a></td> 
+               <td><a class="btn btn-success" [routerLink]="['/updateEmploye',employe.idEmploye]">Modifier</a></td>
+             </tr>                                    
+          </tbody>
+         }   
+     </table>
+    </div>
+  </div>
+</div>

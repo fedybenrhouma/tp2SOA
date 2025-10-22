@@ -1,0 +1,21 @@
+<form>
+    <div [hidden]="ajout">
+        <label>ID Département</label>
+        <input type="text" [(ngModel)]="departement.idDepartement" name="idDepartement" class="form-control w-25">
+    </div>
+    <div>
+        <label>Nom Département</label>
+        <input type="text" [(ngModel)]="departement.nomDepartement" name="nomDepartement" class="form-control" 
+            placeholder="Entrez un nom de département...">
+    </div>
+    <div>
+        <label>Localisation</label>
+        <input type="text" [(ngModel)]="departement.localisation" name="localisation" class="form-control" 
+            placeholder="Entrez la localisation...">
+    </div>
+    <div class="mt-2">
+        <button type="submit" [disabled]="!departement.nomDepartement" class="btn btn-success" (click)="saveDepartement()">
+            {{ajout ? 'Ajouter' : 'Modifier'}}
+        </button>
+    </div>
+</form>

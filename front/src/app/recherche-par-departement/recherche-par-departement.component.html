@@ -1,0 +1,48 @@
+<div class="container">
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+        <label>Départements </label>
+        <select class="form-control form-control-lg" id="idDep" name="idDep" [(ngModel)]="IdDepartement" (change)="onChange()">
+            <option value="">Sélectionner un département</option>
+            @if (departements) {
+                @for(dep of departements; track dep.idDepartement) {
+                    <option [value]="dep.idDepartement">{{dep.nomDepartement}}</option>
+                }
+            }
+        </select>                     
+    </div>
+
+    <div class="card shadow mb-4">                   
+        <div class="card-body"> 
+            <table class="table table-striped">
+                <thead>
+                    <tr> 
+                        <th>Id</th>
+                        <th>Nom</th> 
+                        <th>Salaire</th> 
+                        <th>Date Embauche</th> 
+                        <th>Département</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (employes) {
+                        @for (employe of employes; track employe.idEmploye) {  
+                            <tr>
+                                <td>{{employe.idEmploye}}</td>
+                                <td>{{employe.nomEmploye}}</td>
+                                <td>{{employe.salaire}}</td>
+                                <td>{{employe.dateEmbauche | date:'dd/MM/yyyy'}}</td>
+                
+                                @if(employe.departement){ 
+                                    <td>{{employe.departement.nomDepartement}}</td>  
+                                }
+                                @else {
+                                    <td>PAS DE DEPARTEMENT</td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,17 @@
+import { inject } from '@angular/core';
+import { Router, type CanActivateFn } from '@angular/router';
+import { AuthService } from './services/auth.service';
+
+export const employeGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  const router = inject(Router);
+
+  authService.loadToken();
+  
+  if (authService.isAdmin()) {
+    return true;
+  } else {
+    router.navigate(['app-forbidden']);
+    return false;
+  }
+};

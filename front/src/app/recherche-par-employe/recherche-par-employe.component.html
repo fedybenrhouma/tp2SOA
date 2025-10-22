@@ -1,0 +1,39 @@
+<div class="container">
+    <form class="form-inline">
+        <div class="form-group mx-sm-3 mb-2 mt-2 ">
+            <label>Nom Employé</label>
+            <input #nom [(ngModel)]="searchTerm" name="searchTerm" class="form-control">
+        </div>
+    </form>
+
+    <div class="container">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Nom</th>
+                            <th>Salaire</th>
+                            <th>Date Embauche</th>
+                            <th>Département</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (employes) {
+                            @for (emp of employes | searchFilter:searchTerm; track emp.idEmploye) {
+                                <tr>
+                                    <td>{{emp.idEmploye}}</td>
+                                    <td>{{emp.nomEmploye}}</td>
+                                    <td>{{emp.salaire}}</td>
+                                    <td>{{emp.dateEmbauche | date:'dd/MM/yyyy'}}</td>
+                                    <td>{{emp.departement?.nomDepartement}}</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="container">
+    <div>
+      <h2>Ajouter un Employé :</h2>             
+    </div>
+    <form> 
+        <div hidden class="col-sm-2 col-md-2 col-lg-2">
+            <label>ID Employé</label>
+            <input type="text" [(ngModel)]="newEmploye.idEmploye"  
+                name="idEmploye" class="form-control">
+        </div>
+    
+        <div class="col-sm-4 col-md-4 col-lg-4" >
+            <label>Nom Employé</label>
+            <input type="text" [(ngModel)]="newEmploye.nomEmploye"  
+                name="nomEmploye" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Salaire</label>
+            <input type="number" [(ngModel)]="newEmploye.salaire"  
+                name="salaire" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Date Embauche</label>
+            <input type="date" [(ngModel)]="newEmploye.dateEmbauche" 
+                name="dateEmbauche" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Département</label>
+            <select class="form-control form-control-lg" id="idDep" name="idDep"
+                [(ngModel)]="newIdDep">
+                <option value="">Sélectionner un département</option>
+                @if (departements) {
+                    @for(dep of departements; track dep.idDepartement) {
+                        <option [value]="dep.idDepartement">{{dep.nomDepartement}}</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="mt-2">
+            <button type="submit" (click)="addEmploye()" class="btn btn-success">Ajouter</button>
+        </div>
+    </form>
+</div>
